@@ -1,0 +1,18 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; }
+[hidden] { display: none !important; }
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal; font-style: normal; font-size: 24px;
+  display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+  box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+  -webkit-font-feature-settings: 'liga'; font-feature-settings: 'liga';
+}
+.hp { position: absolute; left: -9999px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+
+/* Respect reduced-motion: no fixed-background parallax */
+@media (prefers-reduced-motion: reduce) { .md\:bg-fixed { background-attachment: scroll !important; } }
