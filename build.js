@@ -33,33 +33,24 @@ const IMG = {
   tile: "assets/images/project-3.jpg",
   adobe: "assets/images/project-4.jpg",
   shingle: "assets/images/project-5.jpg",
+  p6: "assets/images/project-6.jpg",
   parallax: "assets/images/parallax.jpg", // fixed-background band (falls back to hero.jpg, then a gradient)
 };
 const hasImg = (src) => fs.existsSync(path.join(__dirname, src));
 // Fixed-background ("parallax") band: dark scrim over a photo that stays put while the page scrolls.
 // Desktop only (md+): iOS/Android ignore background-attachment: fixed, so phones get a normal scrolling background.
 const parallaxSrc = [IMG.parallax, IMG.hero].find(hasImg);
-const parallaxStyle = `background-image:linear-gradient(rgba(36,25,22,.72),rgba(36,25,22,.78))${parallaxSrc ? `,url('${parallaxSrc}')` : ",linear-gradient(135deg,#3B2D2B,#932C17)"}`;
+const parallaxStyle = `background-image:linear-gradient(rgba(24,28,33,.60),rgba(24,28,33,.72))${parallaxSrc ? `,url('${parallaxSrc}')` : ",linear-gradient(135deg,#2D3136,#7C030D)"}`;
 const photo = (src, alt, cls, extra = "") => hasImg(src) ? `<img src="${src}" alt="${alt}" ${extra} class="${cls}">` : "";
 
 // SAMPLE projects — replace with real jobs. category: 'residential' | 'commercial'
 const PROJECTS = [
-  { category: 'residential', 
-    img: IMG.metal, 
-    alt: 'Home with charcoal standing-seam metal roof', 
-    title: 'Charcoal Standing-Seam Metal', 
-    location: 'Los Lunas, NM', 
-    size: '3,400 sq ft', 
-    system: '24-gauge charcoal standing-seam metal', 
-    blurb: 'Class-A fire-rated steel panels with custom parapet flashing and snow guards.', 
-    notes: 'Replaced an aging roof with fire-rated standing-seam steel panels, custom valley flashing and snow guards.', 
-    tag: 'Residential' 
-  },
-  { category: 'commercial', img: IMG.tpo, alt: 'Commercial building with reflective white TPO flat roof', title: 'Reflective TPO Cool-Roof System', location: 'Albuquerque, NM', size: '18,500 sq ft', system: '60-mil heat-welded TPO membrane', blurb: '60-mil heat-welded TPO membrane with tapered insulation for positive drainage.', notes: 'Installed tapered polyiso insulation to eliminate ponding water and cut summer cooling loads for a multi-tenant retail center.', tag: 'Commercial' },
-  { category: 'residential', img: IMG.tile, alt: 'Home with terracotta barrel clay tile roof', title: 'Terracotta Barrel Tile Restore', location: 'Belen, NM', size: '2,850 sq ft', system: 'Clay barrel tile & synthetic underlayment', blurb: 'High-temp synthetic underlayment and re-laid clay tiles following spring hail.', notes: 'Stripped hail-damaged felt, installed high-temp self-adhered underlayment and re-laid salvaged and matching clay barrel tiles.', tag: 'Residential' },
-  { category: 'commercial', img: IMG.adobe, alt: 'Adobe commercial building with white elastomeric flat roof', title: 'Adobe Studio Silicone Coating', location: 'Bosque Farms, NM', size: '6,200 sq ft', system: 'High-solids elastomeric silicone', blurb: 'Seamless reflective coating sealing canales and parapets against freeze-thaw.', notes: 'Seamless reflective silicone coating over the existing flat roof deck, sealing canales and parapet transitions against freeze-thaw cycles.', tag: 'Commercial' },
-  { category: 'residential', img: IMG.shingle, alt: 'Home with dark charcoal architectural shingle roof', title: 'High-Wind Architectural Shingle', location: 'Rio Communities, NM', size: '2,400 sq ft', system: 'Class-4 impact-resistant shingle', blurb: 'Class-4 impact-resistant shingles with ridge ventilation and new drip edge.', notes: 'Complete tear-off and re-decking with UV-resistant architectural shingles rated for high desert wind gusts.', tag: 'Residential' },
-  { category: 'residential', img: IMG.hero, alt: 'Home with bronze standing-seam metal roof at golden hour', title: 'Custom Bronze Metal & Parapet', location: 'Los Lunas, NM', size: '3,850 sq ft', system: '24-gauge matte bronze standing-seam', blurb: 'Concealed-fastener bronze metal panels with custom-fabricated parapet caps.', notes: 'Architectural metal roof replacement paired with custom stucco-matched parapet coping and concealed fasteners.', tag: 'Residential' },
+  { category: "residential", img: IMG.metal, alt: "Close-up of standing-seam metal roof panels", title: "Standing-seam metal roof", location: "New Mexico", work: "Metal roofing", blurb: "Metal roof panels installed with clean, straight seams.", notes: "Standing-seam metal roof installation. Add the town, roof size and materials for this job.", tag: "Residential" },
+  { category: "commercial", img: IMG.tpo, alt: "White flat roof with mountains in the background", title: "Flat roof system", location: "New Mexico", work: "Flat roof", blurb: "A white flat-roof surface built for New Mexico sun.", notes: "Flat roof system with the Sandia foothills behind. Add the town, roof size and materials for this job.", tag: "Commercial" },
+  { category: "residential", img: IMG.tile, alt: "Roofer installing shingles with a nail gun", title: "Shingle & underlayment install", location: "New Mexico", work: "Shingle roofing", blurb: "Underlayment and shingles fastened by our crew.", notes: "Shingle and underlayment installation. Add the town, roof size and materials for this job.", tag: "Residential" },
+  { category: "commercial", img: IMG.adobe, alt: "Roofer fitting membrane along a parapet wall", title: "Parapet & membrane flashing", location: "New Mexico", work: "Flashing & membrane", blurb: "Membrane carried up and sealed along the parapet.", notes: "Membrane flashing along a parapet wall. Add the town, roof size and materials for this job.", tag: "Commercial" },
+  { category: "residential", img: IMG.shingle, alt: "Stucco parapet cap being repaired", title: "Stucco parapet repair", location: "New Mexico", work: "Parapet repair", blurb: "Cracked stucco cap repaired and sealed.", notes: "Stucco parapet cap repair. Add the town and details for this job.", tag: "Residential" },
+  { category: "commercial", img: IMG.p6, alt: "Roofer working on a white membrane roof around a roof vent", title: "Membrane install around vents", location: "New Mexico", work: "Membrane roofing", blurb: "White membrane detailed around roof penetrations.", notes: "Membrane installation detailed around vents. Add the town, roof size and materials for this job.", tag: "Commercial" },
 ];
 
 // SAMPLE reviews — replace with real customer reviews before launch.
@@ -73,7 +64,7 @@ const REVIEWS = [
 const icon = (n, cls = 'text-title-md') => `<span class="material-symbols-outlined ${cls}" aria-hidden="true">${n}</span>`;
 const ICON_NAMES = ['apartment', 'arrow_forward', 'call', 'check', 'check_circle', 'close', 'description', 'home', 'location_on', 'mail', 'menu', 'phone_callback', 'photo_camera', 'roofing', 'schedule', 'star', 'thunderstorm', 'verified_user', 'workspace_premium'].sort();
 const FONTS = `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&family=Instrument+Sans:wght@400;500;600&family=Red+Hat+Mono:wght@500&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=${ICON_NAMES.join(',')}&display=block" rel="stylesheet">`;
 
 const btnPrimary = 'inline-flex items-center justify-center px-gutter-lg py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2';
@@ -91,7 +82,7 @@ function header(current) {
   return `<header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
   <div class="${wrap} h-16 md:h-24 flex items-center justify-between gap-gutter-md">
     <a href="index.html" class="flex items-center gap-gutter-sm rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary" aria-label="${CONFIG.name} home">
-      <img src="assets/images/logo.webp" alt="${CONFIG.name}" width="720" height="353" class="h-12 md:h-20 w-auto">
+      <img src="assets/images/logo.webp" alt="${CONFIG.name}" width="720" height="444" class="h-12 md:h-20 w-auto">
     </a>
     <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-xl">${NAV.map(link).join('')}</nav>
     <div class="flex items-center gap-gutter-sm md:gap-gutter-md shrink-0">
@@ -110,7 +101,7 @@ function header(current) {
 
 const footer = () => `<footer class="bg-light-inverse-surface text-light-inverse-on-surface">
   <div class="${wrap} py-12 flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg border-b border-light-on-surface-variant">
-    <div class="flex flex-col gap-gutter-sm"><img src="assets/images/logo-light.webp" alt="${CONFIG.name}" width="720" height="353" loading="lazy" class="h-24 w-auto self-start"><span class="font-label text-label-sm opacity-80 tabular-nums">${CONFIG.license}</span></div>
+    <div class="flex flex-col gap-gutter-sm"><a href="index.html" class="self-start rounded bg-light-surface-container-lowest p-gutter-md"><img src="assets/images/logo.webp" alt="${CONFIG.name}" width="720" height="444" loading="lazy" class="h-16 w-auto"></a><span class="font-mono text-label-sm opacity-80 tabular-nums">${CONFIG.license}</span></div>
     <nav aria-label="Footer navigation" class="flex flex-wrap items-center gap-gutter-lg">
       <a href="index.html#services" class="font-label text-label-md hover:text-light-inverse-primary">Services</a>
       <a href="projects.html" class="font-label text-label-md hover:text-light-inverse-primary">Projects</a>
@@ -120,7 +111,7 @@ const footer = () => `<footer class="bg-light-inverse-surface text-light-inverse
   </div>
   <div class="${wrap} py-gutter-lg flex flex-col md:flex-row md:items-center justify-between gap-gutter-sm">
     <span class="font-label text-label-md opacity-80">© ${new Date().getFullYear()} ${CONFIG.legalName}. Serving ${CONFIG.city} and surrounding New Mexico.</span>
-    <span class="font-label text-label-sm opacity-80 tabular-nums"><a href="tel:+1${tel}">${CONFIG.phone}</a> · <a href="mailto:${CONFIG.email}">${CONFIG.email}</a></span>
+    <span class="font-mono text-label-sm opacity-80 tabular-nums"><a href="tel:+1${tel}">${CONFIG.phone}</a> · <a href="mailto:${CONFIG.email}">${CONFIG.email}</a></span>
   </div>
 </footer>`;
 
@@ -144,7 +135,7 @@ function layout({ file, key, title, description, body }) {
 <meta property="og:type" content="website">
 <meta property="og:url" content="${url}">
 ${hasImg(IMG.hero) ? `<meta property="og:image" content="${CONFIG.siteUrl}/${IMG.hero}">` : ""}
-<meta name="theme-color" content="#932C17">
+<meta name="theme-color" content="#7C030D">
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/favicon.png">
 ${FONTS}
@@ -247,11 +238,11 @@ const serviceCard = ({ tag, tagCls, title, ic, icCls, text, items, cta }) => `<a
 </article>`;
 
 const esc = (s) => s.replace(/"/g, '&quot;');
-const projectCard = (p, interactive = false) => `<article data-category="${p.category}" ${interactive ? `data-project tabindex="0" role="button" aria-label="View details: ${esc(p.title)}" data-title="${esc(p.title)}" data-location="${p.location}" data-size="${p.size}" data-system="${esc(p.system)}" data-notes="${esc(p.notes)}"` : ''} class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded overflow-hidden flex flex-col transition-shadow duration-surface-enter ease-surface-enter hover:shadow-md ${interactive ? 'cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary' : ''}">
+const projectCard = (p, interactive = false) => `<article data-category="${p.category}" ${interactive ? `data-project tabindex="0" role="button" aria-label="View details: ${esc(p.title)}" data-title="${esc(p.title)}" data-location="${p.location}" data-size="${p.tag}" data-system="${esc(p.work)}" data-notes="${esc(p.notes)}"` : ''} class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded overflow-hidden flex flex-col transition-shadow duration-surface-enter ease-surface-enter hover:shadow-md ${interactive ? 'cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary' : ''}">
   <div class="relative w-full h-56 bg-light-surface-container-high flex items-center justify-center text-light-outline">${icon("roofing", "text-headline-lg")}${photo(p.img, p.alt, "absolute inset-0 w-full h-full object-cover", 'loading="lazy"')}</div>
   <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1 justify-between">
     <div class="flex flex-col gap-gutter-xs">
-      <div class="flex items-center justify-between gap-gutter-sm"><span class="font-label text-label-md text-light-secondary">${p.location}</span><span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">${p.size}</span></div>
+      <div class="flex items-center justify-between gap-gutter-sm"><span class="font-label text-label-md text-light-secondary">${p.location}</span><span class="font-mono text-label-sm text-light-on-surface-variant">${p.work}</span></div>
       <h3 class="font-headline text-title-lg text-light-on-surface">${p.title}</h3>
       <p class="font-body text-body-md text-light-on-surface-variant text-pretty">${p.blurb}</p>
     </div>
@@ -277,8 +268,8 @@ pages.push({
   description: `${CONFIG.name} provides residential and commercial roof replacement, repair and flat-roof systems in ${CONFIG.city}, NM and nearby. Licensed, insured, free estimates.`,
   body: `
 <section class="relative w-full overflow-hidden bg-gradient-to-br from-light-inverse-surface to-light-primary">
-  ${photo(IMG.hero, "New Mexico home with a standing-seam metal roof at golden hour", "absolute inset-0 w-full h-full object-cover", 'fetchpriority="high"')}
-  <div class="relative z-10 bg-light-scrim/60"><div class="${wrap} py-16 md:py-24 lg:py-32"><div class="max-w-2xl flex flex-col gap-gutter-md md:gap-gutter-lg">
+  ${photo(IMG.hero, "Eclipse Roofing crew member in an orange ER shirt looking out over a flat roof and the Sandia Mountains", "absolute inset-0 w-full h-full object-cover object-[20%_center] md:object-center", 'fetchpriority="high"')}
+  <div class="relative z-10 bg-light-scrim/60 md:bg-transparent md:bg-gradient-to-l md:from-light-scrim/80 md:via-light-scrim/50 md:to-light-scrim/0"><div class="${wrap} py-16 md:py-24 lg:py-32"><div class="max-w-2xl md:max-w-xl md:ml-auto flex flex-col gap-gutter-md md:gap-gutter-lg">
     <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-primary text-balance">New Mexico roofs built for sun, wind, and decades.</h1>
     <p class="font-body text-body-md md:text-body-lg text-light-inverse-on-surface max-w-prose text-pretty">Residential repairs, full roof replacements, and commercial flat-roof systems across ${CONFIG.city}, ${CONFIG.serviceAreas.slice(1, 4).join(', ')} and surrounding communities.</p>
     <div class="flex flex-col sm:flex-row sm:flex-wrap gap-gutter-sm md:gap-gutter-md pt-gutter-xs">
@@ -289,7 +280,7 @@ pages.push({
 </section>
 
 <section aria-label="Company credentials" class="bg-light-surface-container-low border-b border-light-outline-variant"><div class="${wrap} py-gutter-lg grid grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
-  ${[['verified_user', 'Licensed &amp; Insured', CONFIG.license], ['workspace_premium', 'Warranty-Backed Work', 'Workmanship &amp; manufacturer coverage'], ['thunderstorm', 'Leak &amp; Storm Response', 'Monsoon &amp; hail damage repair'], ['star', 'Free Estimates', 'No-obligation on-roof inspection']].map(([ic, t, s]) => `<div class="flex items-center gap-gutter-sm">${icon(ic, 'text-title-lg text-light-secondary shrink-0')}<div class="flex flex-col"><span class="font-title text-title-md text-light-on-surface">${t}</span><span class="font-label text-label-sm text-light-on-surface-variant">${s}</span></div></div>`).join('')}
+  ${[['verified_user', 'Licensed &amp; Insured', CONFIG.license], ['workspace_premium', 'Warranty-Backed Work', 'Workmanship &amp; manufacturer coverage'], ['thunderstorm', 'Leak &amp; Storm Response', 'Monsoon &amp; hail damage repair'], ['star', 'Free Estimates', 'No-obligation on-roof inspection']].map(([ic, t, s]) => `<div class="flex items-center gap-gutter-sm">${icon(ic, 'text-title-lg text-light-secondary shrink-0')}<div class="flex flex-col"><span class="font-title text-title-md text-light-on-surface">${t}</span><span class="font-mono text-label-sm text-light-on-surface-variant">${s}</span></div></div>`).join('')}
 </div></section>
 
 <section id="services" class="py-section bg-light-surface scroll-mt-24"><div class="${wrap} flex flex-col gap-gutter-xl">
@@ -300,7 +291,7 @@ pages.push({
   </div>
 </div></section>
 
-<section id="reviews" style="${parallaxStyle}" class="py-section bg-cover bg-center md:bg-fixed scroll-mt-24"><div class="${wrap} flex flex-col gap-gutter-xl">
+<section id="reviews" style="${parallaxStyle}" class="py-section bg-cover bg-top md:bg-fixed scroll-mt-24"><div class="${wrap} flex flex-col gap-gutter-xl">
   <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-primary">Trusted by New Mexico owners</h2>
   <!-- SAMPLE reviews: replace in build.js (REVIEWS) before launch -->
   <div class="grid md:grid-cols-3 gap-gutter-lg items-stretch">${REVIEWS.map((r) => `<blockquote class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-md"><p class="font-body text-body-md text-light-on-surface text-pretty">“${r.text}”</p><footer class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant"><span class="font-title text-title-md text-light-on-surface">${r.name}</span><span class="font-label text-label-md text-light-on-surface-variant">${r.place}</span></footer></blockquote>`).join('')}</div>
@@ -344,7 +335,7 @@ ${ctaBand('Planning a roof replacement or repair?', 'Book a free on-roof inspect
   <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded max-w-lg w-full p-gutter-xl flex flex-col gap-gutter-md">
     <div class="flex items-start justify-between gap-gutter-md"><div class="flex flex-col gap-gutter-xs"><span id="modal-location" class="font-label text-label-md text-light-secondary"></span><h2 id="modal-title" class="font-headline text-headline-md text-light-on-surface"></h2></div>
     <button id="modal-close" type="button" aria-label="Close project details" class="w-9 h-9 rounded border border-light-outline-variant flex items-center justify-center text-light-on-surface hover:bg-light-surface-container-low shrink-0">${icon('close')}</button></div>
-    <div class="grid grid-cols-2 gap-gutter-md py-gutter-sm border-y border-light-outline-variant"><div class="flex flex-col"><span class="font-label text-label-sm text-light-on-surface-variant">Roof area</span><span id="modal-size" class="font-title text-title-md text-light-on-surface tabular-nums"></span></div><div class="flex flex-col"><span class="font-label text-label-sm text-light-on-surface-variant">System</span><span id="modal-system" class="font-title text-title-md text-light-on-surface"></span></div></div>
+    <div class="grid grid-cols-2 gap-gutter-md py-gutter-sm border-y border-light-outline-variant"><div class="flex flex-col"><span class="font-mono text-label-sm text-light-on-surface-variant">Project type</span><span id="modal-size" class="font-title text-title-md text-light-on-surface"></span></div><div class="flex flex-col"><span class="font-mono text-label-sm text-light-on-surface-variant">Work</span><span id="modal-system" class="font-title text-title-md text-light-on-surface"></span></div></div>
     <p id="modal-notes" class="font-body text-body-md text-light-on-surface-variant text-pretty"></p>
     <div class="flex justify-end pt-gutter-xs"><a href="estimate.html" class="${btnPrimary}">Request a similar quote</a></div>
   </div>
@@ -367,7 +358,7 @@ pages.push({
         </ol></div>
       <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md"><h2 class="font-headline text-title-lg text-light-on-surface">Need immediate leak help?</h2><p class="font-body text-body-md text-light-on-surface-variant">Call us for emergency tarping and storm repairs.</p>
         <a href="tel:+1${tel}" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-secondary text-light-on-secondary font-label text-label-lg hover:opacity-95">${icon('call')}<span class="tabular-nums">${CONFIG.phone}</span></a>
-        <div class="pt-gutter-sm border-t border-light-outline-variant"><span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">${CONFIG.license}</span></div></div>
+        <div class="pt-gutter-sm border-t border-light-outline-variant"><span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">${CONFIG.license}</span></div></div>
     </aside>
   </div>
 </div></div>`,
@@ -395,7 +386,7 @@ pages.push({
         ${infoRow('location_on', 'Address', `<span class="font-body text-body-md text-light-on-surface">${CONFIG.street}<br>${CONFIG.city}, ${CONFIG.state} ${CONFIG.zip}</span>`)}
         ${infoRow('schedule', 'Office hours', CONFIG.hours.map((h) => `<span class="font-body text-body-md text-light-on-surface tabular-nums">${h}</span>`).join(''))}
       </div>
-      <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between"><span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">${CONFIG.license}</span><span class="font-label text-label-sm text-light-secondary">Bonded &amp; Insured</span></div>
+      <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between"><span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">${CONFIG.license}</span><span class="font-mono text-label-sm text-light-secondary">Bonded &amp; Insured</span></div>
     </div>
     <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md"><div class="flex flex-col gap-gutter-xs"><h2 class="font-headline text-title-lg text-light-on-surface">Service areas</h2><p class="font-body text-body-md text-light-on-surface-variant">Residential and commercial crews serving central New Mexico.</p></div>
       <ul class="grid grid-cols-2 gap-x-gutter-md gap-y-gutter-sm">${CONFIG.serviceAreas.map((a) => `<li class="font-label text-label-lg text-light-on-surface flex items-center gap-gutter-xs">${icon('check', 'text-title-md text-light-secondary')}<span>${a}</span></li>`).join('')}</ul>
