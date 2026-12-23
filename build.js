@@ -8,21 +8,21 @@ const { execSync } = require('child_process');
 // ───────────────────────────── CONFIG (replace placeholders) ─────────────────────────────
 const CONFIG = {
   name: 'Eclipse Roofing',
-  legalName: 'Eclipse Roofing LLC',          // PLACEHOLDER
-  phone: '(505) 555-0148',                   // PLACEHOLDER
+  legalName: 'Eclipse Roofing LLC',          // PLACEHOLDER — confirm legal entity name
+  phone: '(505) 550-6229',                   // PLACEHOLDER
   email: 'estimates@example.com',            // PLACEHOLDER
   street: '123 Main Street',                 // PLACEHOLDER
   city: 'Los Lunas',
   state: 'NM',
   zip: '87031',
-  license: 'NM Lic #000000',                 // PLACEHOLDER — use your real contractor license
-  hours: ['Mon–Fri: 7:30 AM – 5:30 PM', 'Sat: 8:00 AM – 1:00 PM'], // PLACEHOLDER
-  serviceAreas: ['Los Lunas', 'Belen', 'Bosque Farms', 'Rio Communities', 'Valencia County', 'Albuquerque'], // confirm
+  license: 'NM Lic #402621',
+  hours: ['Monday – Friday', '24/7 emergency response'], // add exact office hours if the client has them
+  serviceAreas: ['Sandia Heights', 'Taos', 'Grants', 'Los Lunas', 'Statewide across New Mexico'],
   siteUrl: 'https://www.example.com',        // PLACEHOLDER — used for canonical URLs & sitemap
   formEndpoint: '',                          // e.g. 'https://formspree.io/f/XXXX'. Empty = opens visitor's email app.
 };
 const tel = CONFIG.phone.replace(/\D/g, '');
-const areasShort = CONFIG.serviceAreas.slice(0, 4).join(', ');
+const areasShort = 'Sandia Heights, Taos, Grants and across New Mexico';
 
 // Photos: drop files into assets/images/ using these names (jpg, ideally <300 KB, 1600px wide for hero).
 // Missing files render a clean placeholder, so the site works before you have photos.
@@ -43,6 +43,8 @@ const parallaxSrc = [IMG.parallax, IMG.hero].find(hasImg);
 const parallaxStyle = `background-image:linear-gradient(rgba(24,28,33,.60),rgba(24,28,33,.72))${parallaxSrc ? `,url('${parallaxSrc}')` : ",linear-gradient(135deg,#2D3136,#7C030D)"}`;
 const photo = (src, alt, cls, extra = "") => hasImg(src) ? `<img src="${src}" alt="${alt}" ${extra} class="${cls}">` : "";
 
+const SHOW_PROJECTS = true; // set to true to bring back the Projects page, nav links and home section
+
 // SAMPLE projects — replace with real jobs. category: 'residential' | 'commercial'
 const PROJECTS = [
   { category: "residential", img: IMG.metal, alt: "Close-up of standing-seam metal roof panels", title: "Standing-seam metal roof", location: "New Mexico", work: "Metal roofing", blurb: "Metal roof panels installed with clean, straight seams.", notes: "Standing-seam metal roof installation. Add the town, roof size and materials for this job.", tag: "Residential" },
@@ -54,11 +56,13 @@ const PROJECTS = [
 ];
 
 // SAMPLE reviews — replace with real customer reviews before launch.
+// Real Google reviews (copied verbatim from the Eclipse Roofing, LLC Google listing, 5.0 / 12 reviews).
 const REVIEWS = [
-  { text: 'Sample review: they inspected our flat roof the morning after a monsoon leak and had a clear, itemized quote by afternoon. Replace with a real testimonial.', name: 'Customer Name', place: 'Los Lunas, NM' },
-  { text: 'Sample review: finished ahead of schedule with zero disruption to our tenants. Replace with a real testimonial.', name: 'Customer Name', place: 'Belen, NM' },
-  { text: 'Sample review: clean crew, honest pricing, and the new metal roof looks sharp against the stucco. Replace with a real testimonial.', name: 'Customer Name', place: 'Bosque Farms, NM' },
+  { text: "Great company. Completed a new TPO roof for our house. The crew was always on time and cleaned up after themselves. The roof looks fantastic, and after several extremely heavy thunderstorms and two small snowstorms, it's holding up great and our leak problems have been resolved.", name: "David Littlefield", place: "Google review", url: "https://share.google/kj1BZ9PS6eNNOtrfk" },
+  { text: "Excellent service! We got our roof done and 10/10 I would HIGHLY recommend. We are extremely picky with who we hire and they did a phenomenal job. Josué keep up the good work.", name: "Makayla Archibeque", place: "Google review", url: "https://share.google/MY5Sk8mtEHJyoyG2a" },
+  { text: "The best local roofing company..honestly responsible and professional", name: "Dora Parra", place: "Google review", url: "https://share.google/IcNLE2OpHOnXYFSmf" },
 ];
+const GOOGLE_REVIEWS_URL = 'https://share.google/MY5Sk8mtEHJyoyG2a'; // paste the client's Google Business review link here
 
 // ───────────────────────────── Shared snippets ─────────────────────────────
 const icon = (n, cls = 'text-title-md') => `<span class="material-symbols-outlined ${cls}" aria-hidden="true">${n}</span>`;
@@ -73,7 +77,7 @@ const inputCls = 'w-full rounded border border-light-outline-variant bg-light-su
 const inputIconCls = inputCls.replace('px-gutter-md', 'pl-10 pr-gutter-md');
 const wrap = 'max-w-6xl mx-auto px-page-margin';
 
-const NAV = [['index.html#services', 'Services', 'services'], ['projects.html', 'Projects', 'projects.html'], ['contact.html', 'Contact', 'contact.html']];
+const NAV = [['index.html#services', 'Services', 'services'], ...(SHOW_PROJECTS ? [['projects.html', 'Projects', 'projects.html']] : []), ['contact.html', 'Contact', 'contact.html']];
 
 const logoMark = (size = 'w-9 h-9') => `<span class="${size} rounded bg-light-primary text-light-on-primary inline-flex items-center justify-center shrink-0">${icon('roofing', 'text-title-lg')}</span>`;
 
@@ -104,7 +108,7 @@ const footer = () => `<footer class="bg-light-inverse-surface text-light-inverse
     <div class="flex flex-col gap-gutter-sm"><a href="index.html" class="self-start rounded bg-light-surface-container-lowest p-gutter-md"><img src="assets/images/logo.webp" alt="${CONFIG.name}" width="720" height="444" loading="lazy" class="h-16 w-auto"></a><span class="font-mono text-label-sm opacity-80 tabular-nums">${CONFIG.license}</span></div>
     <nav aria-label="Footer navigation" class="flex flex-wrap items-center gap-gutter-lg">
       <a href="index.html#services" class="font-label text-label-md hover:text-light-inverse-primary">Services</a>
-      <a href="projects.html" class="font-label text-label-md hover:text-light-inverse-primary">Projects</a>
+      ${SHOW_PROJECTS ? `<a href="projects.html" class="font-label text-label-md hover:text-light-inverse-primary">Projects</a>` : ''}
       <a href="estimate.html" class="font-label text-label-md hover:text-light-inverse-primary">Free Estimate</a>
       <a href="contact.html" class="font-label text-label-md hover:text-light-inverse-primary">Contact</a>
     </nav>
@@ -120,7 +124,7 @@ function layout({ file, key, title, description, body }) {
   const schema = {
     '@context': 'https://schema.org', '@type': 'RoofingContractor', name: CONFIG.name, telephone: CONFIG.phone, email: CONFIG.email, url: CONFIG.siteUrl, logo: `${CONFIG.siteUrl}/assets/images/logo.png`, ...(hasImg(IMG.hero) ? { image: `${CONFIG.siteUrl}/${IMG.hero}` } : {}),
     address: { '@type': 'PostalAddress', streetAddress: CONFIG.street, addressLocality: CONFIG.city, addressRegion: CONFIG.state, postalCode: CONFIG.zip, addressCountry: 'US' },
-    areaServed: CONFIG.serviceAreas, openingHours: CONFIG.hours.join('; '),
+    foundingDate: '2019', areaServed: CONFIG.serviceAreas, openingHours: CONFIG.hours.join('; '),
   };
   return `<!DOCTYPE html>
 <html lang="en">
@@ -265,43 +269,48 @@ const pages = [];
 pages.push({
   file: 'index.html', key: 'index.html',
   title: `${CONFIG.name} | Roof Repair & Replacement in ${CONFIG.city}, ${CONFIG.state}`,
-  description: `${CONFIG.name} provides residential and commercial roof replacement, repair and flat-roof systems in ${CONFIG.city}, NM and nearby. Licensed, insured, free estimates.`,
+  description: `${CONFIG.name} is a family-owned, father-and-son roofing company specializing in full roof restorations across New Mexico, including Sandia Heights, Taos and Grants. License #402621. 24/7 emergency response, free estimates.`,
   body: `
 <section class="relative w-full overflow-hidden bg-gradient-to-br from-light-inverse-surface to-light-primary">
   ${photo(IMG.hero, "Eclipse Roofing crew member in an orange ER shirt looking out over a flat roof and the Sandia Mountains", "absolute inset-0 w-full h-full object-cover object-[20%_center] md:object-center", 'fetchpriority="high"')}
   <div class="relative z-10 bg-light-scrim/60 md:bg-transparent md:bg-gradient-to-l md:from-light-scrim/80 md:via-light-scrim/50 md:to-light-scrim/0"><div class="${wrap} py-16 md:py-24 lg:py-32"><div class="max-w-2xl md:max-w-xl md:ml-auto flex flex-col gap-gutter-md md:gap-gutter-lg">
     <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-primary text-balance">New Mexico roofs built for sun, wind, and decades.</h1>
-    <p class="font-body text-body-md md:text-body-lg text-light-inverse-on-surface max-w-prose text-pretty">Residential repairs, full roof replacements, and commercial flat-roof systems across ${CONFIG.city}, ${CONFIG.serviceAreas.slice(1, 4).join(', ')} and surrounding communities.</p>
+    <p class="font-body text-body-md md:text-body-lg text-light-inverse-on-surface max-w-prose text-pretty">Full roof restorations for homes from the late 1800s to brand-new builds. Family-owned, serving Sandia Heights, Taos, Grants and communities across New Mexico.</p>
     <div class="flex flex-col sm:flex-row sm:flex-wrap gap-gutter-sm md:gap-gutter-md pt-gutter-xs">
       <a href="estimate.html" class="${btnPrimary} !py-3.5">Request a free estimate</a>
-      <a href="projects.html" class="inline-flex items-center justify-center px-gutter-lg py-3.5 rounded bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">View past projects</a>
+      <a href="${SHOW_PROJECTS ? 'projects.html' : 'index.html#services'}" class="inline-flex items-center justify-center px-gutter-lg py-3.5 rounded bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">${SHOW_PROJECTS ? 'View past projects' : 'Our services'}</a>
     </div>
   </div></div></div>
 </section>
 
 <section aria-label="Company credentials" class="bg-light-surface-container-low border-b border-light-outline-variant"><div class="${wrap} py-gutter-lg grid grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
-  ${[['verified_user', 'Licensed &amp; Insured', CONFIG.license], ['workspace_premium', 'Warranty-Backed Work', 'Workmanship &amp; manufacturer coverage'], ['thunderstorm', 'Leak &amp; Storm Response', 'Monsoon &amp; hail damage repair'], ['star', 'Free Estimates', 'No-obligation on-roof inspection']].map(([ic, t, s]) => `<div class="flex items-center gap-gutter-sm">${icon(ic, 'text-title-lg text-light-secondary shrink-0')}<div class="flex flex-col"><span class="font-title text-title-md text-light-on-surface">${t}</span><span class="font-mono text-label-sm text-light-on-surface-variant">${s}</span></div></div>`).join('')}
+  ${[['verified_user', 'Licensed contractor', CONFIG.license], ['groups', '25+ years of experience', 'Family-owned, father &amp; son'], ['thunderstorm', '24/7 emergency response', 'Leaks &amp; storm damage'], ['star', 'Free estimates', 'No-obligation on-roof inspection']].map(([ic, t, s]) => `<div class="flex items-center gap-gutter-sm">${icon(ic, 'text-title-lg text-light-secondary shrink-0')}<div class="flex flex-col"><span class="font-title text-title-md text-light-on-surface">${t}</span><span class="font-mono text-label-sm text-light-on-surface-variant">${s}</span></div></div>`).join('')}
 </div></section>
 
-<section id="services" class="py-section bg-light-surface scroll-mt-24"><div class="${wrap} flex flex-col gap-gutter-xl">
-  <div class="max-w-2xl flex flex-col gap-gutter-sm"><h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">Roofing services tailored for New Mexico</h2><p class="font-body text-body-lg text-light-on-surface-variant text-pretty">High-altitude UV, summer monsoons, and sudden hail demand materials installed by crews who know local architecture.</p></div>
+<section id="about" class="py-section bg-light-surface scroll-mt-24"><div class="${wrap} grid md:grid-cols-12 gap-gutter-xl items-start">
+  <div class="md:col-span-5 flex flex-col gap-gutter-sm"><span class="font-mono text-label-sm text-light-primary uppercase">Family-owned since 2019</span><h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">A father-and-son roofing company</h2></div>
+  <div class="md:col-span-7 flex flex-col gap-gutter-md font-body text-body-lg text-light-on-surface-variant text-pretty"><p>Eclipse Roofing is a father-son owned business established in 2019, built on over 25 years of family roofing experience. We are locally known and welcome all reservations.</p><p>We are here to help protect your most precious investments and inheritances, with a main focus on full roof restorations, from homes built in the late 1800s to new home builds. Our 24/7 emergency response team is ready when a leak will not wait.</p><p class="font-mono text-label-sm text-light-on-surface">${CONFIG.license}</p></div>
+</div></section>
+
+<section id="services" class="py-section bg-light-surface-container-low scroll-mt-24"><div class="${wrap} flex flex-col gap-gutter-xl">
+  <div class="max-w-2xl flex flex-col gap-gutter-sm"><h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">Roofing services tailored for New Mexico</h2><p class="font-body text-body-lg text-light-on-surface-variant text-pretty">Our main focus is full roof restorations, from homes built in the late 1800s to new home builds. High-altitude sun, monsoons and hail demand work done right.</p></div>
   <div class="grid md:grid-cols-2 gap-gutter-lg items-stretch">
-    ${serviceCard({ tag: 'Residential', tagCls: 'text-light-primary', title: 'Residential Roofing &amp; Repairs', ic: 'home', icCls: 'text-light-primary', text: 'Complete roof replacements, targeted leak repairs, and storm-damage inspections for pueblo-style, pitched, and modern homes.', items: ['Standing-seam metal', 'Clay &amp; concrete tile', 'Flat TPO &amp; silicone', 'Emergency leak repair'], cta: 'Schedule a home inspection' })}
+    ${serviceCard({ tag: 'Residential', tagCls: 'text-light-primary', title: 'Residential Roofing &amp; Repairs', ic: 'home', icCls: 'text-light-primary', text: 'Full roof restorations, leak repairs and storm-damage inspections. We protect your most precious investments and inheritances.', items: ['Full roof restorations', 'Historic homes (late 1800s)', 'New home builds', '24/7 emergency repair'], cta: 'Schedule a home inspection' })}
     ${serviceCard({ tag: 'Commercial', tagCls: 'text-light-secondary', title: 'Commercial &amp; Flat Roof Systems', ic: 'apartment', icCls: 'text-light-secondary', text: 'Energy-reflective flat roof installations, preventative maintenance plans, and low-disruption reroofs for retail, offices, and warehouses.', items: ['TPO &amp; PVC membranes', 'Elastomeric coatings', 'Annual maintenance', 'Custom metal flashing'], cta: 'Request a commercial bid' })}
   </div>
 </div></section>
 
 <section id="reviews" style="${parallaxStyle}" class="py-section bg-cover bg-top md:bg-fixed scroll-mt-24"><div class="${wrap} flex flex-col gap-gutter-xl">
-  <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-primary">Trusted by New Mexico owners</h2>
-  <!-- SAMPLE reviews: replace in build.js (REVIEWS) before launch -->
-  <div class="grid md:grid-cols-3 gap-gutter-lg items-stretch">${REVIEWS.map((r) => `<blockquote class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-md"><p class="font-body text-body-md text-light-on-surface text-pretty">“${r.text}”</p><footer class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant"><span class="font-title text-title-md text-light-on-surface">${r.name}</span><span class="font-label text-label-md text-light-on-surface-variant">${r.place}</span></footer></blockquote>`).join('')}</div>
+  <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-primary">Trusted by New Mexico property owners</h2>
+  <p class="font-label text-label-lg text-light-inverse-on-surface -mt-gutter-md">5.0 ★ average across 12 Google reviews</p>
+  ${REVIEWS.length ? `<div class="grid md:grid-cols-3 gap-gutter-lg items-stretch">${REVIEWS.map((r) => `<blockquote class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-md"><p class="font-body text-body-md text-light-on-surface text-pretty">“${r.text}”</p><footer class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant"><span class="font-title text-title-md text-light-on-surface">${r.name}</span><span class="font-label text-label-md text-light-on-surface-variant">${r.url ? `<a href="${r.url}" target="_blank" rel="noopener" class="underline underline-offset-2 hover:text-light-primary">${r.place} ↗</a>` : r.place}</span></footer></blockquote>`).join('')}</div>` : `<div class="max-w-2xl bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md"><div class="flex items-center gap-gutter-sm">${icon('star', 'text-title-lg text-light-primary')}<span class="font-title text-title-lg text-light-on-surface">Around 12 Google reviews</span></div><p class="font-body text-body-md text-light-on-surface-variant text-pretty">Our work speaks for itself, and so do the families and property owners we have served.${GOOGLE_REVIEWS_URL ? ' Read what they say about us on Google.' : ''}</p>${GOOGLE_REVIEWS_URL ? `<a href="${GOOGLE_REVIEWS_URL}" target="_blank" rel="noopener" class="${btnSecondary} self-start">Read our Google reviews</a>` : ''}</div>`}
 </div></section>
 
-<section id="projects" class="py-section bg-light-surface scroll-mt-24"><div class="${wrap} flex flex-col gap-gutter-xl">
-  <div class="max-w-xl flex flex-col gap-gutter-sm"><h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">Recent New Mexico projects</h2><p class="font-body text-body-md text-light-on-surface-variant text-pretty">Browse completed residential and commercial roofs across the Rio Grande corridor.</p></div>
+${SHOW_PROJECTS ? `<section id="projects" class="py-section bg-light-surface scroll-mt-24"><div class="${wrap} flex flex-col gap-gutter-xl">
+  <div class="max-w-xl flex flex-col gap-gutter-sm"><h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">Recent New Mexico projects</h2><p class="font-body text-body-md text-light-on-surface-variant text-pretty">Browse completed residential and commercial roofs across New Mexico.</p></div>
   <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">${PROJECTS.slice(0, 3).map((p) => projectCard(p)).join('')}</div>
   <div><a href="projects.html" class="${btnSecondary}">See all projects</a></div>
-</div></section>
+</div></section>` : ''}
 
 <section id="estimate" class="py-section bg-light-surface-container-low border-t border-light-outline-variant scroll-mt-24"><div class="${wrap} grid lg:grid-cols-12 gap-gutter-xl items-start">
   <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
@@ -348,7 +357,7 @@ pages.push({
   description: `Request a free, no-obligation roof inspection and estimate from ${CONFIG.name} in ${CONFIG.city}, NM. We respond within one business day.`,
   body: `
 <div class="py-section bg-light-surface"><div class="${wrap} flex flex-col gap-gutter-xl">
-  <div class="max-w-2xl flex flex-col gap-gutter-sm"><h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">Request your free roof estimate</h1><p class="font-body text-body-lg text-light-on-surface-variant text-pretty">Schedule a no-obligation on-roof inspection anywhere in ${CONFIG.serviceAreas.slice(0, 4).join(', ')}, and nearby.</p></div>
+  <div class="max-w-2xl flex flex-col gap-gutter-sm"><h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">Request your free roof estimate</h1><p class="font-body text-body-lg text-light-on-surface-variant text-pretty">Schedule a no-obligation on-roof inspection in Sandia Heights, Taos, Grants and across New Mexico. We welcome all reservations.</p></div>
   <div class="grid lg:grid-cols-12 gap-gutter-xl items-start">
     <div class="lg:col-span-8 bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg md:p-gutter-xl">${fullEstimateForm()}</div>
     <aside class="lg:col-span-4 flex flex-col gap-gutter-lg">
@@ -386,7 +395,7 @@ pages.push({
         ${infoRow('location_on', 'Address', `<span class="font-body text-body-md text-light-on-surface">${CONFIG.street}<br>${CONFIG.city}, ${CONFIG.state} ${CONFIG.zip}</span>`)}
         ${infoRow('schedule', 'Office hours', CONFIG.hours.map((h) => `<span class="font-body text-body-md text-light-on-surface tabular-nums">${h}</span>`).join(''))}
       </div>
-      <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between"><span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">${CONFIG.license}</span><span class="font-mono text-label-sm text-light-secondary">Bonded &amp; Insured</span></div>
+      <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between"><span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">${CONFIG.license}</span><span class="font-mono text-label-sm text-light-secondary">24/7 emergency response</span></div>
     </div>
     <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md"><div class="flex flex-col gap-gutter-xs"><h2 class="font-headline text-title-lg text-light-on-surface">Service areas</h2><p class="font-body text-body-md text-light-on-surface-variant">Residential and commercial crews serving central New Mexico.</p></div>
       <ul class="grid grid-cols-2 gap-x-gutter-md gap-y-gutter-sm">${CONFIG.serviceAreas.map((a) => `<li class="font-label text-label-lg text-light-on-surface flex items-center gap-gutter-xs">${icon('check', 'text-title-md text-light-secondary')}<span>${a}</span></li>`).join('')}</ul>
@@ -405,6 +414,7 @@ pages.push({
 const out = path.join(__dirname, 'public');
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(path.join(out, 'assets'), { recursive: true });
+if (!SHOW_PROJECTS) pages.splice(pages.findIndex((p) => p.file === 'projects.html'), 1);
 for (const p of pages) fs.writeFileSync(path.join(out, p.file), layout(p));
 for (const f of ['main.js', 'favicon.png']) fs.copyFileSync(path.join(__dirname, 'assets', f), path.join(out, 'assets', f));
 if (fs.existsSync(path.join(__dirname, 'assets', 'images'))) fs.cpSync(path.join(__dirname, 'assets', 'images'), path.join(out, 'assets', 'images'), { recursive: true });
